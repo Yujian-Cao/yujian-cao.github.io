@@ -31,7 +31,8 @@ homepage: true
         <section id="about" aria-labelledby="about-title">
             <h2 id="about-title">About Me</h2>
             {{ site.data.profile.short_bio }}
-            <p class="academic-cv">{{ site.data.profile.prior_work }}{% if site.data.profile.cv_link %} Please see my <a href="{{ site.data.profile.cv_link | relative_url }}">CV</a> for more details.{% endif %}</p>
+            {% if site.data.profile.prior_work %}<p>{{ site.data.profile.prior_work }}</p>{% endif %}
+            {% if site.data.profile.cv_link %}<p class="academic-cv">Please see my <a href="{{ site.data.profile.cv_link | relative_url }}">CV</a> for more details.</p>{% endif %}
         </section>
 
         {% if site.data.display.homepage.show_news %}
