@@ -1,40 +1,82 @@
 ---
 layout: default
-title : Homepage
+title: Homepage
 navbar_title: Home
+homepage: true
 ---
 
-<div class="row">
-    <div class="col-lg-3 col-md-4">
-        {% include widgets/profile_card_mini.html %}
-    </div>
-    <div class="col-lg-9 col-md-8">
+<div class="academic-layout">
+    <aside class="academic-profile" aria-label="Personal information">
+        <div class="academic-portrait"><img src="{{ site.data.profile.portrait_url | relative_url }}" alt="Portrait of {{ site.data.profile.primary_name }}" width="160" height="160"></div>
+        <div class="academic-identity">
+            <h1>{{ site.data.profile.primary_name }}</h1>
+            <p class="academic-position">{% for position in site.data.profile.positions %}{{ position.name }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</p>
+            <a class="academic-email" href="mailto:{{ site.data.profile.email | encode_email }}">{{ site.data.profile.email }}</a>
+            <div class="academic-social" aria-label="Professional profiles">
+                {% if site.data.profile.gscholar %}
+                {% assign scholar_url = site.data.profile.gscholar %}
+                {% unless scholar_url contains 'scholar.google' %}{% assign scholar_url = 'https://scholar.google.com/citations?user=' | append: scholar_url %}{% endunless %}
+                <a href="{{ scholar_url }}" aria-label="Google Scholar" title="Google Scholar"><i class="fab fa-google-scholar" aria-hidden="true"></i></a>
+                {% endif %}
+                {% if site.data.profile.dblp %}<a href="{{ site.data.profile.dblp }}" aria-label="DBLP" title="DBLP"><i class="ai ai-dblp" aria-hidden="true"></i></a>{% endif %}
+                {% if site.data.profile.orcid %}<a href="https://orcid.org/{{ site.data.profile.orcid }}" aria-label="ORCID" title="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>{% endif %}
+                {% if site.data.profile.github %}<a href="https://github.com/{{ site.data.profile.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>{% endif %}
+                {% if site.data.profile.bilibili %}<a href="{{ site.data.profile.bilibili }}" aria-label="Bilibili" title="Bilibili"><i class="fab fa-bilibili" aria-hidden="true"></i></a>{% endif %}
+            </div>
+            <hr class="academic-profile-rule">
+        </div>
+    </aside>
 
-        {% include widgets/profile_card_bio_only.html %}
-
-        <!-- Debugging widgets -->
-        {% include widgets/debug_repo_name.html %}
-        {% include widgets/debug_url.html %}
-
-        {% if site.data.display.homepage.show_experience %}
-            {% include widgets/experience_card.html %}
-        {% endif %}
+    <main class="academic-content" id="main-content">
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About Me</h2>
+            {{ site.data.profile.short_bio }}
+            {% if site.data.profile.cv_link %}<p class="academic-cv">Please see my <a href="{{ site.data.profile.cv_link | relative_url }}">CV</a> for more details.</p>{% endif %}
+        </section>
 
         {% if site.data.display.homepage.show_news %}
-        {% assign count_news = site.news | size %}
-        {% if count_news > 0 %}
-        {% include widgets/news_card.html limit=site.data.display.homepage.num_news %}
+        {% assign news_list = site.news | sort: 'date' | reverse | slice: 0, site.data.display.homepage.num_news %}
+        {% if news_list.size > 0 %}
+        <section id="news" aria-labelledby="news-title">
+            <h2 id="news-title">News</h2>
+            <ul class="academic-news">
+                {% for item in news_list %}
+                <li><div class="news-entry"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">[{{ item.date | date: '%b. %Y' | replace: 'May.', 'May' }}]</time><div class="news-text">{{ item.title }}</div></div></li>
+                {% endfor %}
+            </ul>
+        </section>
         {% endif %}
         {% endif %}
 
         {% if site.data.display.homepage.show_selected_publications %}
-        {% assign pubs = site.publications | sort: "date" | reverse | where: "selected", true %}
-        {%
-        include widgets/publication_card.html
-        publications=pubs
-        title='Publications'
-        show_all_link=false
-        %}
+        {% assign publications = site.publications | sort: 'date' | reverse | where: 'selected', true %}
+        <section id="publications" aria-labelledby="publications-title">
+            <h2 id="publications-title">Publications</h2>
+            {% for item in publications %}
+            <article class="academic-publication">
+                <h3>{% if item.paper_url %}<a href="{{ item.paper_url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+                <p class="publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+                <p class="publication-venue">{{ item.pub_pre }}{{ item.pub }}{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }}</p>
+                <div class="publication-resources">
+                    {% for link in item.links %}
+                    {% if link[1].url %}<a href="{{ link[1].url }}">{{ link[0] }}</a>{% else %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endif %}
+                    {% endfor %}
+                    {% if item.bibtex_url %}<a href="{{ item.bibtex_url }}">BibTeX</a>{% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </section>
         {% endif %}
-    </div>
+
+        {% if site.data.display.homepage.show_experience and site.data.profile.education %}
+        <section id="education" aria-labelledby="education-title">
+            <h2 id="education-title">Education</h2>
+            <ul class="academic-education">
+                {% for item in site.data.profile.education %}
+                <li><div><h3>{{ item.name }}</h3>{% if item.dept %}<p>{{ item.dept }}</p>{% endif %}<p>{{ item.position }}</p></div><span class="education-period">{{ item.date }}</span></li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+    </main>
 </div>
