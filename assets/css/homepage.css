@@ -17,7 +17,7 @@
 .academic-home a:hover { color: #0c3858; text-decoration: underline; }
 .academic-home a:focus-visible, .academic-home summary:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 4px; }
 .academic-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 68px; padding: 64px 0 64px; }
-.academic-profile { position: sticky; top: 48px; align-self: start; }
+.academic-profile { position: sticky; top: 64px; align-self: start; }
 .academic-portrait {
     display: block;
     width: 160px;
@@ -31,8 +31,8 @@
 .academic-home h1, .academic-content h2 { font-family: var(--home-sans); }
 .academic-profile h1 { color: var(--home-accent); font-size: 32px; font-weight: 600; line-height: 1.12; margin: 0 0 14px; }
 .academic-position { font-size: 15px; line-height: 1.55; margin: 0 0 2px; color: var(--home-muted); }
-.academic-position::first-line { color: var(--home-text); font-weight: 600; }
-.academic-email { display: inline-block; font-family: var(--home-sans); font-size: 14px; color: var(--home-muted) !important; overflow-wrap: anywhere; }
+.academic-primary-position { color: var(--home-text); font-weight: 600; }
+.academic-home .academic-email { display: inline-block; font-family: var(--home-sans); font-size: 14px; color: var(--home-muted); overflow-wrap: anywhere; }
 .academic-social { display: flex; flex-wrap: wrap; gap: 6px; margin: 17px 0 16px -8px; }
 .academic-social a { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 36px; font-size: 18px; text-decoration: none; }
 .academic-profile-rule { width: 190px; max-width: 100%; border: 0; border-top: 1px solid var(--home-rule); margin: 0; }
